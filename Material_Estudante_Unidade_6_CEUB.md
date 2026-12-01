@@ -1,7 +1,7 @@
 # Unidade 6 · Frameworks CSS e interfaces web
 
 **CEUB · Desenvolvimento de Interface · Análise e Desenvolvimento de Sistemas**  
-**Profa. Kadidja Valéria · Aula prática para iniciantes (2h30)**
+**Profa. Kadidja Valéria**
 
 ## 1. Comece no papel
 
@@ -135,4 +135,3 @@ React é uma biblioteca para construir interfaces. Angular é um framework para 
 
 **Responda:** qual classe do Bootstrap ajudou a organizar os campos? Qual instrução do Vue chamou o cálculo ao enviar o formulário?
 
-[Slides da aula](https://chatgpt.com/space/page_293a08e090b48191a53c1b8da3cbaa06)
