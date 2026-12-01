@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio de TI · Alex Martins</title>
+  <!-- Bootstrap fornece grade e estilos para controles. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <style>
+    /* Identidade visual compartilhada para facilitar a comparação. */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #f7f5fa; color: #241634; font: 1rem/1.6 system-ui, sans-serif; }
+    .shell { max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
+    .hero { background: #33164a; color: white; padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+    .role { color: #e9c5fa; font-weight: 650; margin: 0 0 .45rem; }
+    h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.04; margin: 0 0 1rem; }
+    .intro { max-width: 44ch; font-size: 1.15rem; margin: 0; }
+    .hero a { color: white; display: inline-block; margin-top: 1.25rem; text-underline-offset: .25em; }
+    main { padding-block: 2.5rem 3.5rem; }
+    h2 { font-size: 2rem; margin: 0 0 .9rem; }
+    .filters { margin-bottom: .75rem; }
+    .filters label { display: block; font-weight: 650; margin-bottom: .25rem; }
+    .status { margin: .8rem 0 1rem; color: #554461; }
+    .project { height: 100%; background: white; border: 1px solid #ded4e8; border-top: 4px solid #75409b;
+      padding: 1.25rem; border-radius: .75rem; }
+    .category { color: #65318a; font-size: .85rem; font-weight: 750; margin: 0 0 .35rem; }
+    .project h3 { font-size: 1.25rem; margin: 0 0 .45rem; }
+    .project p { margin-bottom: .65rem; }
+    .stack { color: #554461; font-size: .9rem; }
+    footer { border-top: 1px solid #ded4e8; padding-block: 1.1rem; color: #554461; }
+    :focus-visible { outline: 3px solid #9d4bc6; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- HTML semântico identifica a apresentação, o conteúdo principal e o rodapé. -->
+  <header class="hero">
+    <div class="shell">
+      <p class="role">Portfólio de TI · Desenvolvimento e dados</p>
+      <h1>Alex Martins</h1>
+      <p class="intro">Estudante de ADS. Desenvolvo interfaces, analiso dados e automatizo tarefas.</p>
+      <a href="#projetos">Ver projetos</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projetos</h2>
+      <!-- A busca e a categoria podem ser usadas juntas. -->
+      <div class="filters row g-3 align-items-end">
+        <div class="col-md-6"><label for="busca">Buscar projeto</label>
+<input id="busca" type="search" placeholder="Ex.: Python" class="form-control" v-model="busca"></div>
+        <div class="col-md-4"><label for="categoria">Categoria</label>
+<select id="categoria" class="form-select" v-model="categoria"><option value="">Todas</option><option>Web</option><option>Dados</option><option>Automação</option></select></div>
+        <div class="col-md-2"><button id="limpar" type="button" class="btn btn-outline-dark w-100" @click="limpar">Limpar filtros</button></div>
+      </div>
+      <p id="status" class="status" role="status">{{ mensagem }}</p>
+      <div id="lista" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        <!-- v-for cria um cartão por projeto filtrado. :key identifica cada item. -->
+        <div class="col" v-for="projeto in projetosVisiveis" :key="projeto.id">
+          <article class="project">
+            <p class="category">{{ projeto.categoria }}</p>
+            <h3>{{ projeto.titulo }}</h3>
+            <p>{{ projeto.descricao }}</p>
+            <p class="stack">{{ projeto.stack }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">Alex Martins · Portfólio demonstrativo</div></footer>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    // Ignora diferenças de acentuação e de maiúsculas na busca.
+    function normalizar(texto) {
+      return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+    }
+
+    // Cada projeto é um objeto. O template percorre a lista com v-for.
+    const projetos = [
+  {
+    "id": 1,
+    "categoria": "Web",
+    "titulo": "Calculadora de Média",
+    "descricao": "Validação de notas e cálculo de aprovação em um formulário responsivo.",
+    "stack": "HTML · Bootstrap · Vue"
+  },
+  {
+    "id": 2,
+    "categoria": "Dados",
+    "titulo": "Painel de evasão",
+    "descricao": "Visualização de indicadores acadêmicos por semestre e por curso.",
+    "stack": "Python · Pandas · Plotly"
+  },
+  {
+    "id": 3,
+    "categoria": "Automação",
+    "titulo": "Organizador de acervo",
+    "descricao": "Classificação de arquivos e geração de um inventário em CSV.",
+    "stack": "Python · CSV"
+  },
+  {
+    "id": 4,
+    "categoria": "Web",
+    "titulo": "Vitrine de projetos",
+    "descricao": "Catálogo responsivo com busca e seleção por categoria.",
+    "stack": "HTML · CSS · JavaScript"
+  },
+  {
+    "id": 5,
+    "categoria": "Dados",
+    "titulo": "Análise de atendimentos",
+    "descricao": "Tratamento de registros para identificar horários de maior demanda.",
+    "stack": "Python · Pandas"
+  },
+  {
+    "id": 6,
+    "categoria": "Automação",
+    "titulo": "Relatório semanal",
+    "descricao": "Consolidação de dados de planilhas em um resumo de acompanhamento.",
+    "stack": "Python · OpenPyXL"
+  }
+]
+
+    Vue.createApp({
+      data() {
+        // Estado: valores que mudam quando a pessoa usa os filtros.
+        return { busca: '', categoria: '', projetos }
+      },
+      computed: {
+        // O Vue recalcula a lista quando uma das dependências muda.
+        projetosVisiveis() {
+          const termo = normalizar(this.busca)
+          return this.projetos.filter(projeto => {
+            const texto = [projeto.categoria, projeto.titulo, projeto.descricao, projeto.stack].join(' ')
+            const corresponde = normalizar(texto).includes(termo)
+            const categoriaCorreta = !this.categoria || projeto.categoria === this.categoria
+            return corresponde && categoriaCorreta
+          })
+        },
+        mensagem() {
+          const quantidade = this.projetosVisiveis.length
+          return quantidade
+            ? quantidade + (quantidade === 1 ? ' projeto encontrado' : ' projetos encontrados')
+            : 'Nenhum projeto encontrado.'
+        }
+      },
+      methods: {
+        limpar() {
+          this.busca = ''
+          this.categoria = ''
+        }
+      }
+    }).mount('#projetos')
+
+  </script>
+</body>
+</html>
