@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio de TI · Alex Martins</title>
+  
+  <style>
+    /* Identidade visual compartilhada para facilitar a comparação. */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #f7f5fa; color: #241634; font: 1rem/1.6 system-ui, sans-serif; }
+    .shell { max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
+    .hero { background: #33164a; color: white; padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+    .role { color: #e9c5fa; font-weight: 650; margin: 0 0 .45rem; }
+    h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.04; margin: 0 0 1rem; }
+    .intro { max-width: 44ch; font-size: 1.15rem; margin: 0; }
+    .hero a { color: white; display: inline-block; margin-top: 1.25rem; text-underline-offset: .25em; }
+    main { padding-block: 2.5rem 3.5rem; }
+    h2 { font-size: 2rem; margin: 0 0 .9rem; }
+    .filters { margin-bottom: .75rem; }
+    .filters label { display: block; font-weight: 650; margin-bottom: .25rem; }
+    .status { margin: .8rem 0 1rem; color: #554461; }
+    .project { height: 100%; background: white; border: 1px solid #ded4e8; border-top: 4px solid #75409b;
+      padding: 1.25rem; border-radius: .75rem; }
+    .category { color: #65318a; font-size: .85rem; font-weight: 750; margin: 0 0 .35rem; }
+    .project h3 { font-size: 1.25rem; margin: 0 0 .45rem; }
+    .project p { margin-bottom: .65rem; }
+    .stack { color: #554461; font-size: .9rem; }
+    footer { border-top: 1px solid #ded4e8; padding-block: 1.1rem; color: #554461; }
+    :focus-visible { outline: 3px solid #9d4bc6; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    /* CSS Grid e media queries definem as colunas da versão nativa. */
+    .filters, .grid { display: grid; gap: 1rem; }
+    .filters { align-items: end; }
+    .filters input, .filters select, .filters button {
+      width: 100%; min-height: 2.55rem; padding: .4rem .75rem; border: 1px solid #786685;
+      border-radius: .375rem; background: white; color: #241634; font: inherit;
+    }
+    .filters button { cursor: pointer; }
+    .filters button:hover { background: #eedff7; }
+    @media (min-width: 768px) {
+      .filters { grid-template-columns: 2fr 1.33fr .67fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 992px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <!-- HTML semântico identifica a apresentação, o conteúdo principal e o rodapé. -->
+  <header class="hero">
+    <div class="shell">
+      <p class="role">Portfólio de TI · Desenvolvimento e dados</p>
+      <h1>Alex Martins</h1>
+      <p class="intro">Estudante de ADS. Desenvolvo interfaces, analiso dados e automatizo tarefas.</p>
+      <a href="#projetos">Ver projetos</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projetos</h2>
+      <!-- A busca e a categoria podem ser usadas juntas. -->
+      <div class="filters ">
+        <div class=""><label for="busca">Buscar projeto</label>
+<input id="busca" type="search" placeholder="Ex.: Python" ></div>
+        <div class=""><label for="categoria">Categoria</label>
+<select id="categoria" ><option value="">Todas</option><option>Web</option><option>Dados</option><option>Automação</option></select></div>
+        <div class=""><button id="limpar" type="button" >Limpar filtros</button></div>
+      </div>
+      <p id="status" class="status" role="status">6 projetos encontrados</p>
+      <div id="lista" class="grid">
+        <article class="project" data-categoria="Web">
+          <p class="category">Web</p>
+          <h3>Calculadora de Média</h3>
+          <p>Validação de notas e cálculo de aprovação em um formulário responsivo.</p>
+          <p class="stack">HTML · Bootstrap · Vue</p>
+        </article>
+        <article class="project" data-categoria="Dados">
+          <p class="category">Dados</p>
+          <h3>Painel de evasão</h3>
+          <p>Visualização de indicadores acadêmicos por semestre e por curso.</p>
+          <p class="stack">Python · Pandas · Plotly</p>
+        </article>
+        <article class="project" data-categoria="Automação">
+          <p class="category">Automação</p>
+          <h3>Organizador de acervo</h3>
+          <p>Classificação de arquivos e geração de um inventário em CSV.</p>
+          <p class="stack">Python · CSV</p>
+        </article>
+        <article class="project" data-categoria="Web">
+          <p class="category">Web</p>
+          <h3>Vitrine de projetos</h3>
+          <p>Catálogo responsivo com busca e seleção por categoria.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+        </article>
+        <article class="project" data-categoria="Dados">
+          <p class="category">Dados</p>
+          <h3>Análise de atendimentos</h3>
+          <p>Tratamento de registros para identificar horários de maior demanda.</p>
+          <p class="stack">Python · Pandas</p>
+        </article>
+        <article class="project" data-categoria="Automação">
+          <p class="category">Automação</p>
+          <h3>Relatório semanal</h3>
+          <p>Consolidação de dados de planilhas em um resumo de acompanhamento.</p>
+          <p class="stack">Python · OpenPyXL</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">Alex Martins · Portfólio demonstrativo</div></footer>
+  <script>
+    // Ignora diferenças de acentuação e de maiúsculas na busca.
+    function normalizar(texto) {
+      return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+    }
+
+    // Seleciona referências aos elementos HTML que serão usados nos eventos.
+    const busca = document.querySelector('#busca')
+    const categoria = document.querySelector('#categoria')
+    const cards = document.querySelectorAll('#lista .project')
+    const status = document.querySelector('#status')
+
+    function atualizarProjetos() {
+      const termo = normalizar(busca.value)
+      let quantidade = 0
+      for (const card of cards) {
+        const texto = [...card.children].map(el => el.textContent).join(' ')
+        const corresponde = normalizar(texto).includes(termo)
+        const categoriaCorreta = !categoria.value || card.dataset.categoria === categoria.value
+        // O código altera explicitamente a propriedade hidden de cada cartão.
+        card.hidden = !(corresponde && categoriaCorreta)
+        if (!card.hidden) quantidade++
+      }
+      status.textContent = quantidade
+        ? quantidade + (quantidade === 1 ? ' projeto encontrado' : ' projetos encontrados')
+        : 'Nenhum projeto encontrado.'
+    }
+
+    // Executa a mesma atualização ao digitar, trocar categoria ou limpar.
+    busca.addEventListener('input', atualizarProjetos)
+    categoria.addEventListener('change', atualizarProjetos)
+    document.querySelector('#limpar').addEventListener('click', () => {
+      busca.value = ''
+      categoria.value = ''
+      atualizarProjetos()
+    })
+    atualizarProjetos()
+
+  </script>
+</body>
+</html>
